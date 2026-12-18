@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Boulder';
-  src: url('../Boulder Bold/Boulder Bold.ttf') format('truetype');
+  src: url('./assets/Boulder-Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
 }

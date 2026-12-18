@@ -1,4 +1,7 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, useLocation } from 'react-router-dom'
+
+// VITE_ROUTER=hash : routage par # pour les hébergements statiques (aperçu, GitHub Pages)
+const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
 import { useEffect } from 'react'
 import './App.css'
 import './global.css'
@@ -37,7 +40,7 @@ function ScrollToTop() {
 function App() {
   return (
     <AuthProvider>
-    <BrowserRouter>
+    <Router>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -65,7 +68,7 @@ function App() {
         <Route path="/compte/parrainage" element={<Parrainage />} />
         <Route path="/compte/satisfaction" element={<Satisfaction />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
     </AuthProvider>
   )
 }
